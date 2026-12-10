@@ -232,6 +232,44 @@
   .feature-icon.gcicon-royaltyfree { font-size: 24px; }
   .feature-icon.gcicon-adaptive { font-size: 24px; }
 </style>
+
+<style>
+  /* Floating link to the open-source repository, shown on every page. */
+  .github-source-link {
+    position: fixed;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 1200;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: rgb(23 23 26 / 88%);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgb(0 0 0 / 18%);
+    backdrop-filter: blur(6px);
+    transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease;
+  }
+  .github-source-link:hover {
+    background: #17171a;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgb(0 0 0 / 24%);
+  }
+  .github-source-link:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+  .github-source-link svg { width: 18px; height: 18px; flex: none; }
+  @media (max-width: 640px) {
+    .github-source-link { height: 36px; padding: 0 13px; font-size: 12px; }
+    .github-source-link svg { width: 16px; height: 16px; }
+  }
+  @media print { .github-source-link { display: none; } }
+</style>
 </head>
 <body>
 
@@ -466,6 +504,11 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !imageModal.hidden) close(); });
   })();
 </script>
+
+<a class="github-source-link" href="https://github.com/GrapeCityXA/spreadjs-cost-demo" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看本 Demo 的源码" title="在 GitHub 查看源码">
+  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+  <span>GitHub 源码</span>
+</a>
 
 </body>
 </html>

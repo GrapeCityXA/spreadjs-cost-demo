@@ -1,8 +1,10 @@
 <template>
   <router-view />
+  <GitHubSourceLink />
 </template>
 
 <script setup>
+import GitHubSourceLink from './components/GitHubSourceLink.vue'
 </script>
 
 <style>
